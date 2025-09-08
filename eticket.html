@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Ticket — Online Movie Booking</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #081020, #0d152a);
+      color: #f2f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .ticket {
+      background: #fff;
+      color: #222;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+      max-width: 400px;
+      width: 100%;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ticket::before, .ticket::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      background: #0d152a;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .ticket::before { left: -12px; }
+    .ticket::after { right: -12px; }
+
+    .header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .header h2 { margin: 0; font-size: 20px; color: #0d152a; }
+    .movie {
+      font-weight: bold;
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .info { font-size: 14px; margin: 4px 0; display: flex; justify-content: space-between; }
+    .divider {
+      border-top: 1px dashed #999;
+      margin: 14px 0;
+    }
+    .qr {
+      display: flex;
+      justify-content: center;
+      margin: 14px 0;
+    }
+    .qr img {
+      width: 120px;
+      height: 120px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #555;
+    }
+    .download-btn {
+      display: block;
+      margin: 14px auto 0;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg,#06b6d4,#7c3aed);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="ticket" id="ticket">
+    <div class="header">
+      <h2>🎬 Movie E-Ticket</h2>
+    </div>
+    <div class="movie">Seetha Ramam</div>
+    <div class="info"><span>Date:</span><span>08 Sept 2025</span></div>
+    <div class="info"><span>Time:</span><span>07:45 PM</span></div>
+    <div class="info"><span>Seats:</span><span>A1, A2</span></div>
+    <div class="info"><span>Screen:</span><span>Screen 2</span></div>
+    <div class="divider"></div>
+    <div class="qr">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=BookingID12345" alt="QR Code">
+    </div>
+    <div class="footer">Show this e-ticket at entry. Valid for one-time use only.</div>
+    <button class="download-btn" onclick="downloadTicket()">Download Ticket</button>
+  </div>
+
+  <script>
+    function downloadTicket(){
+      const element = document.getElementById('ticket');
+      html2canvas(element).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'e-ticket.png';
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>

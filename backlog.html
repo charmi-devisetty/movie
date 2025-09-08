@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Case Study 6 — Backlog: Online Movie Ticket Booking (Movie Listings)</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#ff6b6b;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:linear-gradient(180deg,#071028 0%,#081428 60%);color:#e6eef6;line-height:1.4}
+    header{padding:28px 32px;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:18px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#2dd4bf,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:#032;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    h1{font-size:20px;margin:0}
+    p.lead{color:var(--muted);margin:4px 0 0;font-size:13px}
+    .wrap{display:grid;grid-template-columns:360px 1fr;gap:24px;padding:28px}
+
+    /* Sidebar */
+    .sidebar{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .section-title{font-size:13px;color:var(--muted);margin:0 0 12px}
+    .epic{background:var(--glass);padding:12px;border-radius:10px;margin-bottom:12px}
+    .epic h3{margin:0;font-size:14px}
+    .epic p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    /* Main */
+    .main{padding:0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+
+    .card{background:linear-gradient(180deg,#071827,#081428);border:1px solid rgba(255,255,255,0.03);padding:16px;border-radius:12px}
+    .card h2{margin:0 0 8px;font-size:16px}
+    .card p{margin:0;color:var(--muted)}
+
+    /* Movie Listings backlog */
+    .movies{display:flex;flex-direction:column;gap:12px}
+    .movie-item{display:flex;gap:12px;align-items:center}
+    .poster{width:64px;height:96px;background:#0b1220;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+    .m-info{flex:1}
+    .m-info h4{margin:0;font-size:14px}
+    .tags{margin-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* User stories */
+    .stories{margin-top:14px}
+    .story{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);margin-bottom:10px}
+    .story h5{margin:0 0 6px;font-size:14px}
+    .story .meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+    .accept{margin-top:8px;font-size:13px;color:#cfe9ff}
+    .prio{background:linear-gradient(90deg,#ff9a9e,#fecfef);padding:6px 10px;border-radius:999px;color:#081220;font-weight:600;font-size:12px}
+
+    footer{padding:18px 32px;color:var(--muted);font-size:13px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between}
+
+    /* Responsive */
+    @media (max-width:900px){.wrap{grid-template-columns:1fr;padding:18px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MT</div>
+    <div>
+      <h1>Online Movie Ticket Booking — Backlog (Movie Listings)</h1>
+      <p class="lead">Agile backlog view focusing on the Movie Listings module — user stories, acceptance criteria and example movie items.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="section-title">EPIC</div>
+      <div class="epic">
+        <h3>Movie Discovery & Listings</h3>
+        <p>Allow users to discover movies, view details, and pick showtimes by location & theatre.</p>
+      </div>
+
+      <div class="section-title">Backlog Overview</div>
+      <div class="epic">
+        <h3>Priority Features</h3>
+        <p>- Browse movies<br>- Movie detail pages<br>- Search & filters<br>- Showtimes by theatre</p>
+      </div>
+
+      <div class="section-title">Release Goals (v1)</div>
+      <div class="epic">
+        <h3>v1 (MVP)</h3>
+        <p>Movie listing, search, basic filters, and showtime selection. Responsive web UI and seed movie data.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="grid">
+        <div class="card">
+          <h2>Movie Listings — Example Items</h2>
+          <p>Below are sample movies included in the backlog. Posters are placeholders — replace with official assets when available.</p>
+
+          <div class="movies" style="margin-top:12px">
+            <div class="movie-item">
+              <div class="poster">Poster<br>Dear<br>Comrade</div>
+              <div class="m-info">
+                <h4>Dear Comrade <span style="font-size:12px;color:var(--muted)">(Telugu, 2019)</span></h4>
+                <div class="tags">
+                  <div class="tag">Romance</div>
+                  <div class="tag">Action</div>
+                  <div class="tag">Duration: 149m</div>
+                </div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-weight:700">Rating: 7.4</div>
+                <div style="color:var(--muted);font-size:12px">IMDB (sample)</div>
+              </div>
+            </div>
+
+            <div class="movie-item">
+              <div class="poster">Poster<br>Seetha<br>Ramam</div>
+              <div class="m-info">
+                <h4>Seetha Ramam <span style="font-size:12px;color:var(--muted)">(Telugu, 2024)</span></h4>
+                <div class="tags">
+                  <div class="tag">Romance</div>
+                  <div class="tag">Drama</div>
+                  <div class="tag">Duration: 138m</div>
+                </div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-weight:700">Rating: 7.1</div>
+                <div style="color:var(--muted);font-size:12px">Sample</div>
+              </div>
+            </div>
+
+            <div class="movie-item">
+              <div class="poster">Poster<br>Ee<br>Nagaraniki</div>
+              <div class="m-info">
+                <h4>Ee Nagaraniki Emaindi <span style="font-size:12px;color:var(--muted)">(Telugu, 2018)</span></h4>
+                <div class="tags">
+                  <div class="tag">Comedy</div>
+                  <div class="tag">Slice-of-life</div>
+                  <div class="tag">Duration: 136m</div>
+                </div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-weight:700">Rating: 7.3</div>
+                <div style="color:var(--muted);font-size:12px">Sample</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card">
+          <h2>User Stories — Movie Listings</h2>
+          <p>Breakdown of user stories with acceptance criteria and priority tags.</p>
+
+          <div class="stories">
+            <div class="story">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <h5>As a user, I want to browse currently playing movies so that I can choose one to book tickets for.</h5>
+                <div class="prio">P0</div>
+              </div>
+              <div class="meta">Actors: Guest / Logged-in user • Story Points: 3</div>
+              <div class="accept">Acceptance Criteria:
+                <ul style="margin:8px 0 0 18px;color:var(--muted)">
+                  <li>Landing page displays movies with poster, title, brief genre and rating.</li>
+                  <li>Clicking a movie opens the movie detail view (poster, synopsis, cast, runtime).</li>
+                  <li>Only currently playing & upcoming tags are shown appropriately.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="story">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <h5>As a user, I want to search movies by title so that I can quickly find a specific film.</h5>
+                <div class="prio">P0</div>
+              </div>
+              <div class="meta">Actors: Guest • Story Points: 2</div>
+              <div class="accept">Acceptance Criteria:
+                <ul style="margin:8px 0 0 18px;color:var(--muted)">
+                  <li>Search input returns matching movie tiles as I type (debounced).</li>
+                  <li>Search handles partial matches and common typos.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="story">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <h5>As a user, I want to filter movies by language and genre so I only see relevant options.</h5>
+                <div class="prio">P1</div>
+              </div>
+              <div class="meta">Actors: Guest • Story Points: 3</div>
+              <div class="accept">Acceptance Criteria:
+                <ul style="margin:8px 0 0 18px;color:var(--muted)">
+                  <li>Filters for language & genre are present and multi-selectable.</li>
+                  <li>Selected filters update the movie grid without a full page reload.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="story">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <h5>As a user, I want to view showtimes by theatre and date so I can pick a convenient slot.</h5>
+                <div class="prio">P0</div>
+              </div>
+              <div class="meta">Actors: Logged-in user, Guest • Story Points: 5</div>
+              <div class="accept">Acceptance Criteria:
+                <ul style="margin:8px 0 0 18px;color:var(--muted)">
+                  <li>Movie detail page shows showtimes grouped by theatre and date.</li>
+                  <li>Each showtime shows available seats count and ticket price.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="card">
+          <h2>Data & API Considerations</h2>
+          <p>Notes for engineering: data model fields, recommended endpoints, caching and rate limits.</p>
+          <ul style="color:var(--muted)">
+            <li>/movies (GET) — query by status, language, genre, page, q(search)</li>
+            <li>/movies/{id} (GET) — details + showtimes</li>
+            <li>Cache movie lists for 60s; invalidate on content update</li>
+            <li>Store poster URLs, trailer links, and theatre availability separately</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Design & Accessibility Notes</h2>
+          <p>Keep the UI responsive, keyboard-accessible and support screen readers.</p>
+          <ul style="color:var(--muted)">
+            <li>Alt text for posters, semantic HTML for lists and forms</li>
+            <li>Contrast ratio >= 4.5:1 for text</li>
+            <li>ARIA labels for showtime selections and filter controls</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <footer>
+    <div>Prepared for: Case Study 6 — Online Movie Ticket Booking System</div>
+    <div style="color:var(--muted)">Backlog snapshot • Movie Listings focused</div>
+  </footer>
+</body>
+</html>
